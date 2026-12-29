@@ -1,7 +1,7 @@
 # 🚌 KCM Ridership Data Analysis
 
 Analysis of King County Metro (KCM) transit ridership using ORCA SmartCard transaction data. This project explores spatial and temporal ridership patterns, origin–destination flows, and cross-source comparisons between ORCA tap data and PSRC travel survey estimates.
-
+**[Open the interactive map](https://shakiba97.github.io/KCM_Ridership_Data_Analysis/)**
 
 ## Background
 
