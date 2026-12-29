@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Transit Ridership in King County</title>
+  <link rel="stylesheet" href="lib/leaflet.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Bus ridership in King County</h1>
+    <p>Trips from each zone to every other zone in April 2023, by Shakiba Naderian. Zone pairs with fewer than 10 trips are left out.</p>
+    <p><a href="https://github.com/Shakiba97/KCM_Ridership_Data_Analysis">Code on GitHub</a> <a href="writeup.html">About this map</a></p>
+    <span id="loading-msg">Loading data…</span>
+  </header>
+
+  <div id="container">
+
+    <div id="map-wrapper">
+      <div id="map"></div>
+
+      <div id="legend">
+        <div class="legend-title">Zones</div>
+        <div class="legend-swatch-row">
+          <span class="swatch" style="background:#b8d4ea;border-color:#7aaac8"></span>
+          <span class="legend-label">KC city</span>
+        </div>
+        <div class="legend-swatch-row">
+          <span class="swatch" style="background:#b2ddd5;border-color:#6cb8ac"></span>
+          <span class="legend-label">Seattle neighbourhood</span>
+        </div>
+        <div class="legend-title" style="margin-top:10px">Flow Volume</div>
+        <div class="legend-bar-row">
+          <span class="legend-label">Low</span>
+          <div class="legend-gradient"></div>
+          <span class="legend-label">High</span>
+        </div>
+        <div class="legend-hint">Arc colour encodes trip count</div>
+      </div>
+    </div>
+
+
+    <div id="right-panel">
+      <h2 style="margin-bottom:12px">Zone Profile</h2>
+      <p class="hint">Select a zone to see demographics and destination land use.</p>
+    </div>
+
+    <div id="sidebar">
+      <h2>Transit Flows</h2>
+
+      <div id="controls-section">
+        <div class="control-label">
+          Show top <strong id="percent-value">20</strong>% of destinations
+        </div>
+        <input type="range" id="percent-slider" min="1" max="100" value="20" step="1">
+        <div class="control-note">Adjust to filter how many destination zones are shown</div>
+      </div>
+
+      <div id="zone-results">
+        <p class="hint">Click any city or Seattle neighbourhood to explore its outgoing transit flows.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div id="tooltip"></div>
+
+  <script src="lib/leaflet.js"></script>
+  <script src="lib/d3.min.js"></script>
+  <script src="main.js"></script>
+</body>
+</html>
